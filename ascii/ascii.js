@@ -16,15 +16,17 @@ const densityEl = document.getElementById("density");
 const densityVal = document.getElementById("densityVal");
 const contrastEl = document.getElementById("contrast");
 const contrastVal = document.getElementById("contrastVal");
+const brightnessEl = document.getElementById("brightness");
+const brightnessVal = document.getElementById("brightnessVal");
 const optRain = document.getElementById("optRain");
 const optMirror = document.getElementById("optMirror");
 const optInvert = document.getElementById("optInvert");
 
-const RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+const RAMP = " .:-=+*#%@MW&8B$";
 const RAIN_GLYPHS = "01アイウエオカキクケコｻｼｽｾｿ#$%@";
 
 let stream = null;
-let palette = "cobalt";
+let palette = "rgb";
 let frozen = false;
 let lastTextFrame = "";
 let rainDrops = [];
@@ -51,6 +53,7 @@ document.querySelectorAll("#paletteRow button").forEach((btn) => {
 
 densityEl.addEventListener("input", () => { densityVal.textContent = `${densityEl.value} cols`; });
 contrastEl.addEventListener("input", () => { contrastVal.textContent = `${parseFloat(contrastEl.value).toFixed(2)}x`; });
+brightnessEl.addEventListener("input", () => { brightnessVal.textContent = `${parseFloat(brightnessEl.value).toFixed(2)}x`; });
 
 btnFreeze.addEventListener("click", () => {
   frozen = !frozen;
@@ -105,21 +108,26 @@ async function toggleCamera() {
 }
 btnCam.addEventListener("click", toggleCamera);
 
-function colorFor(luma, r, g, b) {
-  const k = Math.max(0.15, luma / 255);
-  if (palette === "rgb") return `rgb(${r},${g},${b})`;
+function colorFor(luma, r, g, b, boost) {
+  const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+  const k = Math.max(0.28, Math.min(1, (luma / 255) * boost));
+  if (palette === "rgb") {
+    // Lift & brighten RGB channels so thin characters pop like a 24-bit ANSI terminal
+    const lift = 28 * boost;
+    return `rgb(${clamp(r * boost + lift)},${clamp(g * boost + lift)},${clamp(b * boost + lift)})`;
+  }
   if (palette === "cobalt") {
-    const hi = luma > 195 ? 235 : 135;
-    return `rgb(${Math.floor(hi * k)}, ${Math.floor(200 * k)}, ${Math.floor(255 * k)})`;
+    const hi = luma > 180 ? 245 : 155;
+    return `rgb(${clamp(hi * k)}, ${clamp(215 * k)}, ${clamp(255 * k)})`;
   }
   if (palette === "silver") {
-    const v = Math.floor(245 * k);
-    return `rgb(${v}, ${Math.min(255, v + 6)}, ${Math.min(255, v + 14)})`;
+    const v = clamp(255 * k);
+    return `rgb(${v}, ${clamp(v + 6)}, ${clamp(v + 12)})`;
   }
-  if (palette === "amber") return `rgb(${Math.floor(255 * k)}, ${Math.floor(185 * k)}, ${Math.floor(45 * k)})`;
+  if (palette === "amber") return `rgb(${clamp(255 * k)}, ${clamp(195 * k)}, ${clamp(65 * k)})`;
   // Matrix green
-  const hi = luma > 210 ? 180 : 35;
-  return `rgb(${Math.floor(hi * k)}, ${Math.floor(255 * k)}, ${Math.floor(125 * k)})`;
+  const hi = luma > 195 ? 195 : 55;
+  return `rgb(${clamp(hi * k)}, ${clamp(255 * k)}, ${clamp(140 * k)})`;
 }
 
 function renderFrame() {
@@ -137,6 +145,7 @@ function renderFrame() {
 
   const cols = parseInt(densityEl.value, 10);
   const contrast = parseFloat(contrastEl.value);
+  const brightness = parseFloat(brightnessEl.value);
   const invert = optInvert.checked;
   const rainOn = optRain.checked;
   const mirror = optMirror.checked;
@@ -166,7 +175,7 @@ function renderFrame() {
 
   ctx.fillStyle = "#020305";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.font = `700 ${Math.max(8, Math.floor(cellH * 0.92))}px "JetBrains Mono", monospace`;
+  ctx.font = `700 ${Math.max(8, Math.ceil(cellH * 1.04))}px "JetBrains Mono", monospace`;
   ctx.textBaseline = "top";
 
   const textLines = [];
@@ -193,12 +202,12 @@ function renderFrame() {
         b = Math.floor(140 + luma * 0.45);
       }
 
-      // Contrast adjustment
-      luma = Math.max(0, Math.min(255, (luma - 128) * contrast + 128));
+      // Contrast & brightness adjustment
+      luma = Math.max(0, Math.min(255, ((luma - 128) * contrast + 128) * brightness));
       if (invert) luma = 255 - luma;
 
       let ch = RAMP[Math.floor((luma / 255) * (RAMP.length - 1))];
-      let fill = colorFor(luma, r, g, b);
+      let fill = colorFor(luma, r, g, b, brightness);
 
       // Subtle falling glyph trail on dark pixels
       if (rainOn && luma < 72) {

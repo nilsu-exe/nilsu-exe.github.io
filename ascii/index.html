@@ -52,10 +52,10 @@
           <div class="ctrl-group">
             <label class="ctrl-label">PALETTE</label>
             <div class="palette-row" id="paletteRow">
-              <button data-pal="cobalt" class="active">COBALT</button>
+              <button data-pal="cobalt">COBALT</button>
               <button data-pal="silver">CHROME</button>
               <button data-pal="matrix">MATRIX</button>
-              <button data-pal="rgb">RGB</button>
+              <button data-pal="rgb" class="active">RGB</button>
               <button data-pal="amber">AMBER</button>
             </div>
           </div>
@@ -63,9 +63,9 @@
           <div class="ctrl-group">
             <label class="ctrl-label">
               <span>DENSITY</span>
-              <span id="densityVal">110 cols</span>
+              <span id="densityVal">151 cols</span>
             </label>
-            <input id="density" type="range" min="48" max="170" value="110" />
+            <input id="density" type="range" min="48" max="170" value="151" />
           </div>
 
           <div class="ctrl-group">
@@ -76,10 +76,18 @@
             <input id="contrast" type="range" min="0.6" max="2.4" step="0.05" value="1.25" />
           </div>
 
+          <div class="ctrl-group">
+            <label class="ctrl-label">
+              <span>BRIGHTNESS</span>
+              <span id="brightnessVal">1.40x</span>
+            </label>
+            <input id="brightness" type="range" min="0.7" max="2.2" step="0.05" value="1.40" />
+          </div>
+
           <div class="ctrl-group toggles">
-            <label><input id="optRain" type="checkbox" checked /> Falling Glyphs FX</label>
+            <label><input id="optRain" type="checkbox" /> Falling Glyphs FX</label>
             <label><input id="optMirror" type="checkbox" checked /> Mirror Camera</label>
-            <label><input id="optInvert" type="checkbox" /> Invert Brightness</label>
+            <label><input id="optInvert" type="checkbox" checked /> Invert Brightness</label>
           </div>
 
           <p class="note">
