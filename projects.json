@@ -26,19 +26,6 @@
       "liveLabel": "LAUNCH CAM →",
       "repoUrl": "https://github.com/nilsu-exe/dillydally",
       "repoLabel": "PYTHON REPO"
-    },
-    {
-      "id": "school-example-1",
-      "title": "Add a School Project Here",
-      "category": "school",
-      "year": "2026",
-      "badge": "SCHOOL PROJECT",
-      "description": "Open projects.json and edit this entry (or copy-paste it to add more school projects, coursework, labs, or hardware builds).",
-      "tags": ["Coursework", "Edit projects.json"],
-      "liveUrl": "",
-      "liveLabel": "",
-      "repoUrl": "https://github.com/nilsu-exe",
-      "repoLabel": "GITHUB"
     }
   ]
 }

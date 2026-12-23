@@ -182,7 +182,7 @@ function renderProjects() {
   projectCount.textContent = `${list.length} ${list.length === 1 ? "object" : "objects"}`;
 
   if (!list.length) {
-    projectsGrid.innerHTML = `<p class="dim small">No projects in this tab yet—add one in <code>projects.json</code>.</p>`;
+    projectsGrid.innerHTML = `<p class="dim small">Nothing in this folder yet.</p>`;
     return;
   }
 
@@ -298,7 +298,7 @@ let galleryPhotos = [];
 
 function renderPhotos() {
   if (!galleryPhotos.length) {
-    photosGrid.innerHTML = `<p class="dim small">No photos yet—click <strong>+ PREVIEW PHOTO</strong> or add entries to <code>photos.json</code>.</p>`;
+    photosGrid.innerHTML = `<p class="dim small">No photos uploaded yet.</p>`;
     return;
   }
 
