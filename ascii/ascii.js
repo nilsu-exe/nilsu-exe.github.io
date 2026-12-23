@@ -191,23 +191,26 @@ function renderFrame() {
         b = data[idx + 2];
         luma = 0.299 * r + 0.587 * g + 0.114 * b;
       } else {
-        // Animated wave fallback when camera is off
+        // Moody deep-space / cybercore nebula wave when camera is off
         const nx = (x / cols - 0.5) * 4.2;
         const ny = (y / rows - 0.5) * 4.2;
         const dist = Math.hypot(nx, ny);
-        const wave = Math.sin(dist * 3.4 - t * 2.2) + Math.cos(nx * 2.1 + t) * 0.6;
-        luma = Math.max(0, Math.min(255, (wave + 1.6) * 78));
-        r = Math.floor(128 + 115 * Math.sin(dist * 2.2 - t + 0));
-        g = Math.floor(128 + 115 * Math.sin(dist * 2.2 - t + 2.1));
-        b = Math.floor(128 + 115 * Math.sin(dist * 2.2 - t + 4.2));
+        const wave = Math.sin(dist * 3.1 - t * 1.8) + Math.cos(nx * 2.0 + t * 0.8) * 0.55;
+        const glow = Math.max(0, Math.min(1, (wave + 1.35) / 2.8));
+        luma = Math.floor(glow * 155);
+        const swirl = 0.5 + 0.5 * Math.sin(nx * 1.4 - ny * 1.1 + t * 0.7);
+        r = Math.floor(24 + glow * (55 + swirl * 62));
+        g = Math.floor(32 + glow * (68 + (1 - swirl) * 58));
+        b = Math.floor(72 + glow * (115 + (1 - swirl) * 35));
       }
 
-      // Contrast & brightness adjustment
-      luma = Math.max(0, Math.min(255, ((luma - 128) * contrast + 128) * brightness));
-      if (invert) luma = 255 - luma;
+      // Contrast & brightness adjustment (keep waiting demo calmer than live webcam)
+      const effectiveBoost = hasCam ? brightness : Math.min(0.95, brightness * 0.68);
+      luma = Math.max(0, Math.min(255, ((luma - 128) * contrast + 128) * effectiveBoost));
+      if (invert && hasCam) luma = 255 - luma;
 
       let ch = RAMP[Math.floor((luma / 255) * (RAMP.length - 1))];
-      let fill = colorFor(luma, r, g, b, brightness);
+      let fill = colorFor(luma, r, g, b, effectiveBoost);
 
       // Subtle falling glyph trail on dark pixels
       if (rainOn && luma < 72) {
