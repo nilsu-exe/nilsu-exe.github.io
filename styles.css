@@ -6,6 +6,7 @@
 }
 
 :root {
+  color-scheme: dark;
   /* Sweet spot: deep midnight blue-black, soft chalk-white, muted VHS sapphire, frosty ice & vintage crimson */
   --bg: #05070e;
   --panel: rgba(8, 12, 22, 0.9);
@@ -913,6 +914,7 @@ code, .code-tag {
 }
 
 @media (max-width: 860px) {
+  .crt-overlay { opacity: 0.22; }
   .desktop {
     grid-template-columns: 1fr;
     padding: 0.85rem 0.75rem 2rem;
