@@ -1,0 +1,7 @@
+To use Blue Screen or Ledlight (by Billy Argel Fonts) for your name "NILSU":
+1. Download the font from DaFont (https://www.dafont.com/blue-screen.font or https://www.dafont.com/ledlight.font)
+2. Unzip the downloaded file
+3. Copy the .otf or .ttf file into this fonts/ folder and rename it to:
+   - NameFont.otf   (if it's an .otf file)
+   - NameFont.ttf   (if it's a .ttf file)
+4. Refresh the page — NILSU will automatically render in that font!

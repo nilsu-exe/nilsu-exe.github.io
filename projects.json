@@ -1,0 +1,44 @@
+{
+  "projects": [
+    {
+      "id": "instructable",
+      "title": "Instructable",
+      "category": "live",
+      "year": "2026",
+      "badge": "LIVE ON RENDER",
+      "description": "Live AR Co-Pilot: point your camera at origami (or any physical task) for real-time OpenCV paper tracking, fold arrows, and spoken Gemini step-by-step coaching.",
+      "tags": ["FastAPI", "OpenCV", "WebSockets", "Gemini"],
+      "liveUrl": "https://instructable.onrender.com/",
+      "liveLabel": "OPEN LIVE ↗",
+      "repoUrl": "https://github.com/nilsu-exe/Instructable",
+      "repoLabel": "GITHUB",
+      "note": "Heads up: hosted on Render's free tier, so it may take a few seconds (~30-50s) to wake up on the first visit."
+    },
+    {
+      "id": "ascii-cam",
+      "title": "ASCII Terminal Cam",
+      "category": "live",
+      "year": "2025",
+      "badge": "STATIC WEB DEMO",
+      "description": "Browser edition of my Python OpenCV + MediaPipe video-to-ASCII filter (dillydally). Turns your live webcam feed into real-time ASCII art right here—no install needed.",
+      "tags": ["Canvas", "WebRTC", "Python / OpenCV", "MediaPipe"],
+      "liveUrl": "ascii/index.html",
+      "liveLabel": "LAUNCH CAM →",
+      "repoUrl": "https://github.com/nilsu-exe/dillydally",
+      "repoLabel": "PYTHON REPO"
+    },
+    {
+      "id": "school-example-1",
+      "title": "Add a School Project Here",
+      "category": "school",
+      "year": "2026",
+      "badge": "SCHOOL PROJECT",
+      "description": "Open projects.json and edit this entry (or copy-paste it to add more school projects, coursework, labs, or hardware builds).",
+      "tags": ["Coursework", "Edit projects.json"],
+      "liveUrl": "",
+      "liveLabel": "",
+      "repoUrl": "https://github.com/nilsu-exe",
+      "repoLabel": "GITHUB"
+    }
+  ]
+}

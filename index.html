@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NILSU // nilsu-exe</title>
+  <meta name="description" content="Nilsu — robotics, computer vision, and experiments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Deep starry cosmos + 4-point Y2K chrome sparkles -->
+  <canvas id="cosmosCanvas" aria-hidden="true"></canvas>
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <div class="desktop">
+    <!-- Left Desktop Shortcuts -->
+    <aside class="icon-rail" aria-label="Desktop shortcuts">
+      <a href="#win-bio" class="desk-icon">
+        <span class="ico-box">▤</span>
+        <span>BIO.TXT</span>
+      </a>
+      <a href="#win-projects" class="desk-icon">
+        <span class="ico-box">▣</span>
+        <span>PROJECTS</span>
+      </a>
+      <a href="#win-cv" class="desk-icon">
+        <span class="ico-box">◈</span>
+        <span>CV.DAT</span>
+      </a>
+      <a href="#win-photos" class="desk-icon">
+        <span class="ico-box">◫</span>
+        <span>PHOTOS</span>
+      </a>
+      <a href="ascii/index.html" class="desk-icon">
+        <span class="ico-box">◎</span>
+        <span>ASCII_CAM</span>
+      </a>
+      <a href="https://github.com/nilsu-exe" target="_blank" rel="noreferrer" class="desk-icon">
+        <span class="ico-box">↗</span>
+        <span>GITHUB</span>
+      </a>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Compact Name Banner (Life bar above NILSU) -->
+      <header class="name-banner">
+        <div class="crt-mini" aria-hidden="true">
+          <div class="crt-hearts">♡ ♡ ♡</div>
+          <canvas id="scopeCanvas" width="132" height="28"></canvas>
+        </div>
+        <div class="name-left">
+          <h1 class="chrome-name">NILSU</h1>
+          <p class="name-sub">@nilsu-exe · robotics · computer vision · experiments</p>
+        </div>
+      </header>
+
+      <!-- 1. BIO.TXT (FIRST WINDOW) -->
+      <section id="win-bio" class="y2k-win">
+        <div class="win-titlebar">
+          <div class="win-title">
+            <span class="win-glyph">▤</span>
+            <span>BIO.TXT — NOTEPAD</span>
+          </div>
+          <div class="win-controls">
+            <button type="button" class="win-btn" data-action="min" title="Minimize">_</button>
+            <button type="button" class="win-btn" data-action="max" title="Restore">□</button>
+          </div>
+        </div>
+        <div class="win-menubar">
+          <span>File</span><span>Edit</span><span>Format</span><span>View</span>
+        </div>
+        <div class="win-body bio-screen">
+          <div class="bio-text">
+            <p class="bio-lead">
+              Hi, I'm <strong class="c-white">Nilsu</strong> (<code class="code-tag">@nilsu-exe</code>).
+            </p>
+            <p>
+              I work on robotics, computer vision, and hands-on engineering experiments—from real-time
+              OpenCV camera trackers and ASCII video filters to school &amp; hardware projects.
+            </p>
+          </div>
+          <div class="bio-specs">
+            <div class="spec-row"><span>HANDLE</span><span>@nilsu-exe</span></div>
+            <div class="spec-row"><span>FOCUS</span><span>Computer Vision · Robotics</span></div>
+            <div class="spec-row">
+              <span>LINKS</span>
+              <span class="inline-links">
+                <a href="https://github.com/nilsu-exe" target="_blank" rel="noreferrer">GitHub ↗</a>
+                <a href="mailto:nilsudo6@gmail.com">Email ↗</a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PROJECTS EXPLORER (POWERED BY projects.json) -->
+      <section id="win-projects" class="y2k-win">
+        <div class="win-titlebar">
+          <div class="win-title">
+            <span class="win-glyph">▣</span>
+            <span>C:\NILSU\PROJECTS — EXPLORER</span>
+          </div>
+          <div class="win-controls">
+            <button type="button" class="win-btn" data-action="min" title="Minimize">_</button>
+            <button type="button" class="win-btn" data-action="max" title="Restore">□</button>
+          </div>
+        </div>
+
+        <div class="address-bar">
+          <span class="addr-label">Address</span>
+          <div class="addr-field" id="addrField">C:\Users\nilsu-exe\Projects\</div>
+          <span class="addr-count" id="projectCount">0 objects</span>
+        </div>
+
+        <div class="win-body projects-screen">
+          <!-- Category Tabs -->
+          <div class="proj-tabs" role="tablist" aria-label="Project categories">
+            <button type="button" class="proj-tab active" data-cat="all" role="tab" aria-selected="true">All Projects</button>
+            <button type="button" class="proj-tab" data-cat="live" role="tab" aria-selected="false">Live Demos</button>
+            <button type="button" class="proj-tab" data-cat="school" role="tab" aria-selected="false">School &amp; Other</button>
+          </div>
+
+          <div id="projectsGrid" class="projects-grid">
+            <p class="dim small">Loading projects.json...</p>
+          </div>
+
+          <div class="json-hint">
+            Want to add more projects (like school projects)? Just add an entry to <code>projects.json</code>—it updates this Explorer automatically.
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. INTERACTIVE CV -->
+      <section id="win-cv" class="y2k-win">
+        <div class="win-titlebar">
+          <div class="win-title">
+            <span class="win-glyph">◈</span>
+            <span>CV_DOSSIER.DAT — PROPERTIES</span>
+          </div>
+          <div class="win-controls">
+            <button type="button" class="win-btn" data-action="min" title="Minimize">_</button>
+            <button type="button" class="win-btn" data-action="max" title="Restore">□</button>
+          </div>
+        </div>
+
+        <div class="win-body cv-screen">
+          <div class="cv-tabs" role="tablist">
+            <button class="cv-tab active" data-tab="timeline" role="tab" aria-selected="true">Build Log</button>
+            <button class="cv-tab" data-tab="skills" role="tab" aria-selected="false">Skills &amp; Stack</button>
+            <button class="cv-tab" data-tab="profile" role="tab" aria-selected="false">Education &amp; Contact</button>
+          </div>
+
+          <div class="cv-pane">
+            <!-- Tab 1: Build Log (kept as requested) -->
+            <div id="tab-timeline" class="cv-panel active" role="tabpanel">
+              <div class="timeline">
+                <details class="tl-item" open>
+                  <summary>
+                    <span class="tl-date">DEC 2026</span>
+                    <span class="tl-title">Instructable — Live AR Co-Pilot</span>
+                    <span class="tl-tag">FastAPI · OpenCV · Gemini</span>
+                  </summary>
+                  <p>Real-time paper tracking &amp; spoken AI guidance web app combining local OpenCV geometry overlays over WebSockets with resilient Gemini coaching.</p>
+                </details>
+                <details class="tl-item">
+                  <summary>
+                    <span class="tl-date">NOV 2026</span>
+                    <span class="tl-title">NASA Space Apps 2026 — oh_deer</span>
+                    <span class="tl-tag">SPHEREx · PlanetX</span>
+                  </summary>
+                  <p>PlanetX &amp; SPHEREx challenge submission deployed live at <code>spherex.yeniceri.dev</code>.</p>
+                </details>
+                <details class="tl-item">
+                  <summary>
+                    <span class="tl-date">DEC 2025</span>
+                    <span class="tl-title">Matrix Rain Video-to-ASCII Filter</span>
+                    <span class="tl-tag">Python · OpenCV · MediaPipe</span>
+                  </summary>
+                  <p>Real-time webcam-to-ASCII filter with MediaPipe background removal and terminal output, ported to a live browser demo on this site.</p>
+                </details>
+                <details class="tl-item">
+                  <summary>
+                    <span class="tl-date">MAR 2025</span>
+                    <span class="tl-title">YDLIDAR ROS 2 Driver Package</span>
+                    <span class="tl-tag">C++ · ROS 2</span>
+                  </summary>
+                  <p>C++ ROS 2 driver package for YDLIDAR range sensors alongside robotics workspace templates.</p>
+                </details>
+              </div>
+            </div>
+
+            <!-- Tab 2: Skills -->
+            <div id="tab-skills" class="cv-panel" role="tabpanel">
+              <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="cv">Vision &amp; AI</button>
+                <button class="filter-btn" data-filter="robotics">Robotics</button>
+                <button class="filter-btn" data-filter="tools">Backend &amp; Tools</button>
+              </div>
+              <div class="skills-grid" id="skillsGrid">
+                <div class="skill-row" data-cat="cv tools">
+                  <div class="skill-meta"><span>Python</span><span class="c-ice">CORE</span></div>
+                  <div class="meter"><span style="width: 92%"></span></div>
+                </div>
+                <div class="skill-row" data-cat="cv">
+                  <div class="skill-meta"><span>OpenCV &amp; MediaPipe</span><span class="c-ice">REAL-TIME</span></div>
+                  <div class="meter"><span style="width: 88%"></span></div>
+                </div>
+                <div class="skill-row" data-cat="robotics">
+                  <div class="skill-meta"><span>ROS 2 &amp; C++</span><span class="c-ice">HARDWARE</span></div>
+                  <div class="meter"><span style="width: 80%"></span></div>
+                </div>
+                <div class="skill-row" data-cat="tools">
+                  <div class="skill-meta"><span>FastAPI &amp; WebSockets</span><span class="c-ice">API</span></div>
+                  <div class="meter"><span style="width: 84%"></span></div>
+                </div>
+                <div class="skill-row" data-cat="cv tools">
+                  <div class="skill-meta"><span>Gemini Multimodal API</span><span class="c-ice">APPLIED AI</span></div>
+                  <div class="meter"><span style="width: 85%"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Education & Contact -->
+            <div id="tab-profile" class="cv-panel" role="tabpanel">
+              <div class="profile-grid">
+                <div>
+                  <h4 class="c-ice">EDUCATION</h4>
+                  <p>Add your school, degree, and graduation year here inside <code>index.html</code>.</p>
+                  <h4 class="c-ice" style="margin-top: 0.9rem;">INTERESTS</h4>
+                  <p>Computer vision, robotics, multimodal AI tools, and retro hardware aesthetics.</p>
+                </div>
+                <div>
+                  <h4 class="c-ice">DIRECT LINKS</h4>
+                  <ul class="contact-list">
+                    <li><span>GITHUB</span><a href="https://github.com/nilsu-exe" target="_blank" rel="noreferrer">github.com/nilsu-exe ↗</a></li>
+                    <li><span>EMAIL</span><a href="mailto:nilsudo6@gmail.com">nilsudo6@gmail.com ↗</a></li>
+                    <li><span>WEB</span><span>nilsu-exe.github.io</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PERSONAL PHOTO GALLERY (POWERED BY photos.json + LIVE PREVIEW PICKER) -->
+      <section id="win-photos" class="y2k-win">
+        <div class="win-titlebar">
+          <div class="win-title">
+            <span class="win-glyph">◫</span>
+            <span>PHOTOS — PERSONAL</span>
+          </div>
+          <div class="win-controls">
+            <button type="button" class="win-btn" data-action="min" title="Minimize">_</button>
+            <button type="button" class="win-btn" data-action="max" title="Restore">□</button>
+          </div>
+        </div>
+
+        <div class="address-bar">
+          <span class="addr-label">Gallery</span>
+          <div class="addr-field">C:\Users\nilsu-exe\Photos\</div>
+          <label class="y2k-btn photo-upload-btn" title="Preview local photos in this gallery">
+            + PREVIEW PHOTO
+            <input id="photoUpload" type="file" accept="image/*" multiple hidden />
+          </label>
+        </div>
+
+        <div class="win-body photos-screen">
+          <div id="photosGrid" class="photos-grid">
+            <p class="dim small">Loading photos.json...</p>
+          </div>
+          <div class="json-hint">
+            To publish photos permanently on GitHub Pages, drop images into the <code>photos/</code> folder and list them in <code>photos.json</code>.
+          </div>
+        </div>
+      </section>
+
+      <!-- Credits & Copyrights -->
+      <section id="win-credits" class="credits-box">
+        <div class="credits-head">
+          <span>CREDITS &amp; COPYRIGHTS</span>
+          <span class="dim">© 2026 NILSU (@nilsu-exe)</span>
+        </div>
+        <ul class="credits-list">
+          <li><span>BUILT WITH</span><span>made with help of antigravity tools (i like being honest)</span></li>
+          <li>
+            <span>NAME FONT</span>
+            <span>
+              <a href="https://www.dafont.com/blue-screen.font" target="_blank" rel="noreferrer">Blue Screen</a>
+              by
+              <a href="https://www.dafont.com/billy-argel.d1573" target="_blank" rel="noreferrer">Billy Argel Fonts ®</a>
+            </span>
+          </li>
+          <li><span>UI FONTS</span><span>Silkscreen · JetBrains Mono · Space Grotesk (Google Fonts)</span></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Classic Y2K Bottom Taskbar -->
+  <footer class="taskbar">
+    <div class="taskbar-left">
+      <button type="button" id="startBtn" class="start-btn">✦ Start</button>
+      <div class="task-divider"></div>
+      <a href="#win-bio" class="task-pill">BIO.TXT</a>
+      <a href="#win-projects" class="task-pill">PROJECTS</a>
+      <a href="#win-cv" class="task-pill">CV.DAT</a>
+      <a href="#win-photos" class="task-pill">PHOTOS</a>
+      <a href="ascii/index.html" class="task-pill task-accent">ASCII_CAM</a>
+    </div>
+    <div class="tray">
+      <button type="button" id="btnStars" class="tray-btn" title="Toggle starfield">✦</button>
+      <span id="trayClock">00:00</span>
+    </div>
+  </footer>
+
+  <!-- Start Menu Popup -->
+  <div id="startMenu" class="start-menu" hidden>
+    <div class="start-rail">NILSU</div>
+    <div class="start-items">
+      <a href="#win-bio">▤ BIO.TXT</a>
+      <a href="#win-projects">▣ PROJECTS</a>
+      <a href="#win-cv">◈ CV_DOSSIER.DAT</a>
+      <a href="#win-photos">◫ PHOTOS (Personal)</a>
+      <a href="ascii/index.html">◎ ASCII_CAM (Live)</a>
+      <hr />
+      <a href="https://github.com/nilsu-exe" target="_blank" rel="noreferrer">↗ GitHub Profile</a>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox -->
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lightbox-box">
+      <div class="win-titlebar">
+        <span id="lbCaption">PHOTO</span>
+        <button type="button" id="lbClose" class="win-btn" title="Close">×</button>
+      </div>
+      <img id="lbImg" alt="" />
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

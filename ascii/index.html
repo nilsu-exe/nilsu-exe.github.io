@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCII_CAM.EXE // NILSU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="ascii.css" />
+</head>
+<body>
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <main class="desk-wrap">
+    <section class="y2k-win cam-window">
+      <div class="win-titlebar">
+        <div class="win-title">
+          <span class="dot" id="statusDot"></span>
+          <span>ASCII_CAM.EXE — REAL-TIME VIDEO FILTER</span>
+        </div>
+        <div class="win-links">
+          <a href="../index.html" class="win-link-btn">← DESKTOP</a>
+          <a href="https://github.com/nilsu-exe/dillydally" target="_blank" rel="noreferrer" class="win-link-btn">PYTHON REPO ↗</a>
+        </div>
+      </div>
+
+      <div class="win-menubar">
+        <span>File</span><span>Capture</span><span>Filter</span><span>Palette</span><span>Help</span>
+      </div>
+
+      <div class="workspace">
+        <section class="stage-wrap">
+          <canvas id="asciiCanvas"></canvas>
+          <video id="webcam" playsinline muted hidden></video>
+          <div class="hud-overlay">
+            <span id="modeBadge">MODE: DEMO_SIGNAL</span>
+            <span id="fpsBadge">0 FPS</span>
+          </div>
+        </section>
+
+        <aside class="controls">
+          <div class="ctrl-group">
+            <button id="btnCam" class="y2k-btn y2k-btn-primary">▶ START CAMERA</button>
+            <div class="btn-row">
+              <button id="btnFreeze" class="y2k-btn btn-sm">PAUSE</button>
+              <button id="btnSnap" class="y2k-btn btn-sm">SAVE PNG</button>
+              <button id="btnCopy" class="y2k-btn btn-sm">COPY TXT</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <label class="ctrl-label">PALETTE</label>
+            <div class="palette-row" id="paletteRow">
+              <button data-pal="cobalt" class="active">COBALT</button>
+              <button data-pal="silver">CHROME</button>
+              <button data-pal="matrix">MATRIX</button>
+              <button data-pal="rgb">RGB</button>
+              <button data-pal="amber">AMBER</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <label class="ctrl-label">
+              <span>DENSITY</span>
+              <span id="densityVal">110 cols</span>
+            </label>
+            <input id="density" type="range" min="48" max="170" value="110" />
+          </div>
+
+          <div class="ctrl-group">
+            <label class="ctrl-label">
+              <span>CONTRAST</span>
+              <span id="contrastVal">1.25x</span>
+            </label>
+            <input id="contrast" type="range" min="0.6" max="2.4" step="0.05" value="1.25" />
+          </div>
+
+          <div class="ctrl-group toggles">
+            <label><input id="optRain" type="checkbox" checked /> Falling Glyphs FX</label>
+            <label><input id="optMirror" type="checkbox" checked /> Mirror Camera</label>
+            <label><input id="optInvert" type="checkbox" /> Invert Brightness</label>
+          </div>
+
+          <p class="note">
+            100% client-side in your browser—your video never leaves your device.
+            Web edition of my Python OpenCV + MediaPipe filter in <code>dillydally</code>.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="ascii.js"></script>
+</body>
+</html>

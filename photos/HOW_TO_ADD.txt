@@ -1,0 +1,6 @@
+Drop your .jpg / .png / .webp photos into this folder, then list them in ../photos.json like:
+{
+  "src": "photos/my-photo.jpg",
+  "caption": "late night build",
+  "date": "DEC 2026"
+}
