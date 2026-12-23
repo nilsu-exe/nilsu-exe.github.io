@@ -26,7 +26,7 @@ const RAMP = " .:-=+*#%@MW&8B$";
 const RAIN_GLYPHS = "01アイウエオカキクケコｻｼｽｾｿ#$%@";
 
 let stream = null;
-let palette = "rgb";
+let palette = document.querySelector("#paletteRow button.active")?.dataset.pal || "rgb";
 let frozen = false;
 let lastTextFrame = "";
 let rainDrops = [];
@@ -191,15 +191,15 @@ function renderFrame() {
         b = data[idx + 2];
         luma = 0.299 * r + 0.587 * g + 0.114 * b;
       } else {
-        // Animated cybercore wave fallback when camera is off
+        // Animated wave fallback when camera is off
         const nx = (x / cols - 0.5) * 4.2;
         const ny = (y / rows - 0.5) * 4.2;
         const dist = Math.hypot(nx, ny);
         const wave = Math.sin(dist * 3.4 - t * 2.2) + Math.cos(nx * 2.1 + t) * 0.6;
         luma = Math.max(0, Math.min(255, (wave + 1.6) * 78));
-        r = Math.floor(40 + luma * 0.35);
-        g = Math.floor(luma);
-        b = Math.floor(140 + luma * 0.45);
+        r = Math.floor(128 + 115 * Math.sin(dist * 2.2 - t + 0));
+        g = Math.floor(128 + 115 * Math.sin(dist * 2.2 - t + 2.1));
+        b = Math.floor(128 + 115 * Math.sin(dist * 2.2 - t + 4.2));
       }
 
       // Contrast & brightness adjustment
