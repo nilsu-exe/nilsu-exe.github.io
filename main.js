@@ -215,7 +215,7 @@ function renderProjects() {
   }).join("");
 }
 
-fetch("projects.json")
+fetch("projects.json?v=3", { cache: "no-store" })
   .then((r) => r.json())
   .then((data) => {
     allProjects = data.projects || [];
@@ -331,7 +331,7 @@ function renderPhotos() {
   });
 }
 
-fetch("photos.json")
+fetch("photos.json?v=3", { cache: "no-store" })
   .then((r) => r.json())
   .then((data) => {
     galleryPhotos = data.photos || [];

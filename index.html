@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Deep starry cosmos + 4-point Y2K chrome sparkles -->
@@ -150,18 +150,19 @@
           <div class="cv-tabs" role="tablist">
             <button class="cv-tab active" data-tab="timeline" role="tab" aria-selected="true">Build Log</button>
             <button class="cv-tab" data-tab="skills" role="tab" aria-selected="false">Skills &amp; Stack</button>
-            <button class="cv-tab" data-tab="profile" role="tab" aria-selected="false">Education &amp; Contact</button>
+            <button class="cv-tab" data-tab="education" role="tab" aria-selected="false">Education</button>
+            <button class="cv-tab" data-tab="contact" role="tab" aria-selected="false">Contact</button>
           </div>
 
           <div class="cv-pane">
-            <!-- Tab 1: Build Log (kept as requested) -->
+            <!-- Tab 1: Build Log -->
             <div id="tab-timeline" class="cv-panel active" role="tabpanel">
               <div class="timeline">
                 <details class="tl-item" open>
                   <summary>
                     <span class="tl-date">DEC 2026</span>
                     <span class="tl-title">Instructable — Live AR Co-Pilot</span>
-                    <span class="tl-tag">FastAPI · OpenCV · Gemini</span>
+                    <span class="tl-tag">FastAPI | OpenCV | Gemini</span>
                   </summary>
                   <p>Real-time paper tracking &amp; spoken AI guidance web app combining local OpenCV geometry overlays over WebSockets with resilient Gemini coaching.</p>
                 </details>
@@ -169,7 +170,7 @@
                   <summary>
                     <span class="tl-date">NOV 2026</span>
                     <span class="tl-title">NASA Space Apps 2026 — oh_deer</span>
-                    <span class="tl-tag">SPHEREx · PlanetX</span>
+                    <span class="tl-tag">SPHEREx | PlanetX</span>
                   </summary>
                   <p>PlanetX &amp; SPHEREx challenge submission deployed live at <code>spherex.yeniceri.dev</code>.</p>
                 </details>
@@ -177,7 +178,7 @@
                   <summary>
                     <span class="tl-date">DEC 2025</span>
                     <span class="tl-title">Matrix Rain Video-to-ASCII Filter</span>
-                    <span class="tl-tag">Python · OpenCV · MediaPipe</span>
+                    <span class="tl-tag">Python | OpenCV | MediaPipe</span>
                   </summary>
                   <p>Real-time webcam-to-ASCII filter with MediaPipe background removal and terminal output, ported to a live browser demo on this site.</p>
                 </details>
@@ -185,14 +186,14 @@
                   <summary>
                     <span class="tl-date">MAR 2025</span>
                     <span class="tl-title">YDLIDAR ROS 2 Driver Package</span>
-                    <span class="tl-tag">C++ · ROS 2</span>
+                    <span class="tl-tag">C++ | ROS 2</span>
                   </summary>
                   <p>C++ ROS 2 driver package for YDLIDAR range sensors alongside robotics workspace templates.</p>
                 </details>
               </div>
             </div>
 
-            <!-- Tab 2: Skills & Languages -->
+            <!-- Tab 2: Skills & Stack -->
             <div id="tab-skills" class="cv-panel" role="tabpanel">
               <div class="filter-bar">
                 <button class="filter-btn active" data-filter="all">All</button>
@@ -218,12 +219,61 @@
                   <div class="meter"><span style="width: 86%"></span></div>
                 </div>
                 <div class="skill-row" data-cat="ml">
-                  <div class="skill-meta"><span>NumPy | Pandas | Matplotlib | SQL</span><span class="c-ice">DATA</span></div>
+                  <div class="skill-meta"><span>NumPy | Pandas | Matplotlib</span><span class="c-ice">DATA</span></div>
                   <div class="meter"><span style="width: 88%"></span></div>
                 </div>
+                <div class="skill-row" data-cat="ml">
+                  <div class="skill-meta"><span>SQL</span><span class="c-ice">DATABASE</span></div>
+                  <div class="meter"><span style="width: 60%"></span></div>
+                </div>
                 <div class="skill-row" data-cat="robotics">
-                  <div class="skill-meta"><span>ROS 1 &amp; ROS 2 | Linux | Qiskit</span><span class="c-ice">SYSTEMS</span></div>
+                  <div class="skill-meta"><span>ROS 1 &amp; ROS 2 | Linux</span><span class="c-ice">ROBOTICS</span></div>
                   <div class="meter"><span style="width: 82%"></span></div>
+                </div>
+                <div class="skill-row" data-cat="robotics">
+                  <div class="skill-meta"><span>Qiskit</span><span class="c-ice">QUANTUM</span></div>
+                  <div class="meter"><span style="width: 72%"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Education, Teams, Languages & Hobbies -->
+            <div id="tab-education" class="cv-panel" role="tabpanel">
+              <div class="edu-section">
+                <h4 class="c-ice">EDUCATION</h4>
+                <div class="edu-block">
+                  <div class="edu-title">B.Sc. Computer Science &amp; Engineering</div>
+                  <div class="edu-meta">Hacettepe University | Ankara, Türkiye | 09/2024 – Current</div>
+                  <p class="edu-desc">Computer science and engineering track with focus on machine learning.</p>
+                </div>
+                <div class="edu-block">
+                  <div class="edu-title">ERASMUS Exchange Year</div>
+                  <div class="edu-meta">Humboldt-Universität zu Berlin | Berlin, Germany | 10/2025 – 08/2026</div>
+                  <p class="edu-desc">Coursework: Machine Learning | Data Science (Python) | Software Engineering | Algorithms &amp; Data Structures | Database Systems | Statistics | Discrete Math &amp; Linear Algebra | Project Management</p>
+                </div>
+              </div>
+
+              <div class="edu-section">
+                <h4 class="c-ice">COMMUNITIES &amp; TEAMS</h4>
+                <div class="edu-block">
+                  <div class="edu-title">Hacettepe Racing Formula Team — Electronics Subteam</div>
+                  <div class="edu-meta">Hacettepe University | Formula Student | 2026 – Current</div>
+                  <p class="edu-desc">Working on embedded systems and sensors for Hacettepe University's Formula Student vehicle.</p>
+                </div>
+                <div class="edu-block">
+                  <div class="edu-title">STERIA — Satellite Team</div>
+                  <div class="edu-meta">Hacettepe UAV Student Club | TEKNOFEST | 2026 – Current</div>
+                  <p class="edu-desc">Developing embedded systems and sensors for an artificial satellite for TEKNOFEST.</p>
+                </div>
+                <div class="edu-block">
+                  <div class="edu-title">QHacettepe — R&amp;D Community Leader</div>
+                  <div class="edu-meta">Hacettepe University | QTurkey / QWorld</div>
+                  <p class="edu-desc">Head of Research &amp; Development community for quantum technologies; leading project development, competitions, and team organization.</p>
+                </div>
+                <div class="edu-block">
+                  <div class="edu-title">Team Space Troopers — Mars Rover Software</div>
+                  <div class="edu-meta">European Rover Challenge | 11/2024 – 06/2025</div>
+                  <p class="edu-desc">Software team contributor working on autonomous navigation, path planning, and marker detection.</p>
                 </div>
               </div>
 
@@ -236,46 +286,26 @@
                   <div class="lang-chip"><strong>Chinese</strong><span>Started learning (i wonder how far that will go)</span></div>
                 </div>
               </div>
-            </div>
 
-            <!-- Tab 3: Education & Contact -->
-            <div id="tab-profile" class="cv-panel" role="tabpanel">
-              <div class="profile-grid">
-                <div>
-                  <h4 class="c-ice">EDUCATION</h4>
-                  <div class="edu-block">
-                    <div class="edu-title">B.Sc. Computer Science &amp; Engineering</div>
-                    <div class="edu-meta">Hacettepe University · Ankara, Türkiye · 09/2024 – Current</div>
-                    <p class="edu-desc">Computer science and engineering track with focus on machine learning.</p>
-                  </div>
-                  <div class="edu-block">
-                    <div class="edu-title">ERASMUS Exchange Year</div>
-                    <div class="edu-meta">Humboldt-Universität zu Berlin · Berlin, Germany · 10/2025 – 08/2026</div>
-                    <p class="edu-desc">Coursework: Machine Learning, Data Science (Python), Software Engineering, Algorithms &amp; Data Structures, Database Systems, Statistics, Discrete Math &amp; Linear Algebra, Project Management.</p>
-                  </div>
-
-                  <h4 class="c-ice" style="margin-top: 1rem;">COMMUNITIES &amp; TEAMS</h4>
-                  <div class="edu-block">
-                    <div class="edu-title">QHacettepe — R&amp;D Community Leader</div>
-                    <div class="edu-meta">Hacettepe University (QTurkey / QWorld)</div>
-                    <p class="edu-desc">Head of Research &amp; Development community for quantum technologies; leading project development, competitions, and team organization.</p>
-                  </div>
-                  <div class="edu-block">
-                    <div class="edu-title">Team Space Troopers — Mars Rover Software</div>
-                    <div class="edu-meta">European Rover Challenge · 11/2024 – Current</div>
-                    <p class="edu-desc">Software team contributor working on autonomous navigation, path planning, and marker detection.</p>
-                  </div>
-                </div>
-                <div>
-                  <h4 class="c-ice">DIRECT LINKS</h4>
-                  <ul class="contact-list">
-                    <li><span>GITHUB</span><a href="https://github.com/nilsu-exe" target="_blank" rel="noreferrer">github.com/nilsu-exe ↗</a></li>
-                    <li><span>LINKEDIN</span><a href="https://www.linkedin.com/in/nilsu-doganci-761138232" target="_blank" rel="noreferrer">nilsu-doganci ↗</a></li>
-                    <li><span>EMAIL</span><a href="mailto:doganci.nilsu@gmail.com">doganci.nilsu@gmail.com ↗</a></li>
-                    <li><span>WEB</span><span>nilsu-exe.github.io</span></li>
-                  </ul>
+              <div class="lang-section">
+                <h4 class="c-ice">HOBBIES</h4>
+                <div class="hobby-row">
+                  <span class="hobby-chip">Hiking</span>
+                  <span class="hobby-chip">Swimming</span>
+                  <span class="hobby-chip">Sci-Fi Media</span>
                 </div>
               </div>
+            </div>
+
+            <!-- Tab 4: Contact -->
+            <div id="tab-contact" class="cv-panel" role="tabpanel">
+              <h4 class="c-ice" style="margin: 0 0 0.7rem; font-family: var(--font-pixel); font-size: 0.74rem; letter-spacing: -0.04em;">DIRECT CHANNELS</h4>
+              <ul class="contact-list">
+                <li><span>GITHUB</span><a href="https://github.com/nilsu-exe" target="_blank" rel="noreferrer">github.com/nilsu-exe ↗</a></li>
+                <li><span>LINKEDIN</span><a href="https://www.linkedin.com/in/nilsu-doganci-761138232" target="_blank" rel="noreferrer">linkedin.com/in/nilsu-doganci-761138232 ↗</a></li>
+                <li><span>EMAIL</span><a href="mailto:doganci.nilsu@gmail.com">doganci.nilsu@gmail.com ↗</a></li>
+                <li><span>PORTFOLIO</span><span>nilsu-exe.github.io</span></li>
+              </ul>
             </div>
           </div>
         </div>
@@ -375,6 +405,6 @@
     </div>
   </div>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=3"></script>
 </body>
 </html>

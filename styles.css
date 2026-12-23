@@ -603,15 +603,21 @@ code, .code-tag {
   gap: 1.4rem;
 }
 .profile-grid h4,
+.edu-section h4,
 .lang-section h4 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.6rem;
   font-family: var(--font-pixel);
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   letter-spacing: -0.04em;
 }
+.edu-section + .edu-section {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line);
+}
 .lang-section {
-  margin-top: 1.2rem;
-  padding-top: 0.95rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
   border-top: 1px dashed var(--line);
 }
 .lang-grid {
@@ -627,32 +633,49 @@ code, .code-tag {
   flex-direction: column;
   gap: 0.15rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
 }
 .lang-chip strong { color: var(--white); }
-.lang-chip span { color: var(--muted); font-size: 0.7rem; }
+.lang-chip span { color: var(--muted); font-size: 0.68rem; }
+
+.hobby-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.hobby-chip {
+  background: #05070c;
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--white);
+}
 
 .edu-block {
   border-left: 2px solid var(--cobalt);
-  padding-left: 0.75rem;
-  margin-bottom: 0.85rem;
+  padding: 0.1rem 0 0.1rem 0.85rem;
+  margin-bottom: 0.95rem;
 }
+.edu-block:last-child { margin-bottom: 0; }
 .edu-title {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--white);
+  line-height: 1.3;
 }
 .edu-meta {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   color: var(--cyan);
-  margin: 0.15rem 0 0.25rem;
+  margin: 0.2rem 0 0.32rem;
 }
 .edu-desc {
   margin: 0;
-  font-size: 0.84rem;
-  color: var(--text);
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
 }
 .contact-list {
   list-style: none;
