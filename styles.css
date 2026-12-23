@@ -599,13 +599,60 @@ code, .code-tag {
 
 .profile-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 1.25rem;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 1.4rem;
 }
-.profile-grid h4 {
-  margin: 0 0 0.35rem;
+.profile-grid h4,
+.lang-section h4 {
+  margin: 0 0 0.5rem;
   font-family: var(--font-pixel);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
+  letter-spacing: -0.04em;
+}
+.lang-section {
+  margin-top: 1.2rem;
+  padding-top: 0.95rem;
+  border-top: 1px dashed var(--line);
+}
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.lang-chip {
+  background: #05070c;
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.lang-chip strong { color: var(--white); }
+.lang-chip span { color: var(--muted); font-size: 0.7rem; }
+
+.edu-block {
+  border-left: 2px solid var(--cobalt);
+  padding-left: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+.edu-title {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--white);
+}
+.edu-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--cyan);
+  margin: 0.15rem 0 0.25rem;
+}
+.edu-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text);
 }
 .contact-list {
   list-style: none;
@@ -933,6 +980,7 @@ code, .code-tag {
   .bio-screen,
   .projects-grid,
   .skills-grid,
+  .lang-grid,
   .profile-grid,
   .photos-grid {
     grid-template-columns: 1fr;

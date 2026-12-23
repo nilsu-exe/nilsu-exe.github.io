@@ -26,33 +26,33 @@
       "liveLabel": "LAUNCH CAM →",
       "repoUrl": "https://github.com/nilsu-exe/dillydally",
       "repoLabel": "PYTHON REPO"
-    }
-     {
-      "id": "devolt",
-      "title": "DeVolt: Electric Car Development",
-      "category": "high-school",
-      "year": "2022",
-      "badge": "TEKNOFEST",
-      "description": "This is a project to build a 2-person electric vehicle for the TEKNOFEST 2022-2023 High School Efficiency Challenge Electric Vehicle Competition",
-      "tags": ["Telemetry", "Electronics", "Vehicle Control Software"]
-    }
-      {
+    },
+    {
       "id": "formula",
       "title": "Hacettepe Racing Formula Team",
-      "category": "university",
+      "category": "school",
       "year": "2026",
-      "badge": "Work In Progress",
-      "description": "Part of the Formula Student team of Hacettepe University's electronical subteam.",
-      "tags": ["Embedded", "Sensors"]
-    }
+      "badge": "WORK IN PROGRESS",
+      "description": "Part of the electronics subteam of Hacettepe University's Formula Student team.",
+      "tags": ["Embedded", "Sensors", "Formula Student"]
+    },
     {
       "id": "steria",
       "title": "STERIA: Satellite",
-      "category": "university",
+      "category": "school",
       "year": "2026",
-      "badge": "Work In Progress",
-      "description": "Part of the Steria team of Hacettepe UAV student club. Developing artifical satellite for TEKNOFEST",
-      "tags": ["Embedded", "Sensors"]
+      "badge": "WORK IN PROGRESS",
+      "description": "Part of the Steria team of Hacettepe UAV student club, developing an artificial satellite for TEKNOFEST.",
+      "tags": ["Embedded", "Sensors", "TEKNOFEST"]
+    },
+    {
+      "id": "devolt",
+      "title": "DeVolt: Electric Car Development",
+      "category": "school",
+      "year": "2022",
+      "badge": "TEKNOFEST",
+      "description": "Built a 2-person electric vehicle for the TEKNOFEST 2022-2023 Efficiency Challenge Electric Vehicle Competition.",
+      "tags": ["Telemetry", "Electronics", "Vehicle Control Software"]
     }
   ]
 }

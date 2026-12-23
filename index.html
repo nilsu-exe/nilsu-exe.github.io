@@ -192,34 +192,48 @@
               </div>
             </div>
 
-            <!-- Tab 2: Skills -->
+            <!-- Tab 2: Skills & Languages -->
             <div id="tab-skills" class="cv-panel" role="tabpanel">
               <div class="filter-bar">
                 <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="cv">Vision &amp; AI</button>
-                <button class="filter-btn" data-filter="robotics">Robotics</button>
-                <button class="filter-btn" data-filter="tools">Backend &amp; Tools</button>
+                <button class="filter-btn" data-filter="lang">Core Languages</button>
+                <button class="filter-btn" data-filter="ml">ML &amp; Data</button>
+                <button class="filter-btn" data-filter="robotics">Robotics &amp; Quantum</button>
               </div>
               <div class="skills-grid" id="skillsGrid">
-                <div class="skill-row" data-cat="cv tools">
-                  <div class="skill-meta"><span>Python</span><span class="c-ice">CORE</span></div>
+                <div class="skill-row" data-cat="lang">
+                  <div class="skill-meta"><span>C / C++</span><span class="c-ice">MAIN</span></div>
+                  <div class="meter"><span style="width: 90%"></span></div>
+                </div>
+                <div class="skill-row" data-cat="lang ml">
+                  <div class="skill-meta"><span>Python</span><span class="c-ice">MAIN</span></div>
                   <div class="meter"><span style="width: 92%"></span></div>
                 </div>
-                <div class="skill-row" data-cat="cv">
-                  <div class="skill-meta"><span>OpenCV &amp; MediaPipe</span><span class="c-ice">REAL-TIME</span></div>
+                <div class="skill-row" data-cat="lang">
+                  <div class="skill-meta"><span>Java</span><span class="c-ice">MAIN</span></div>
+                  <div class="meter"><span style="width: 85%"></span></div>
+                </div>
+                <div class="skill-row" data-cat="ml">
+                  <div class="skill-meta"><span>PyTorch | Scikit-Learn | Deep Learning</span><span class="c-ice">ML / AI</span></div>
+                  <div class="meter"><span style="width: 86%"></span></div>
+                </div>
+                <div class="skill-row" data-cat="ml">
+                  <div class="skill-meta"><span>NumPy | Pandas | Matplotlib | SQL</span><span class="c-ice">DATA</span></div>
                   <div class="meter"><span style="width: 88%"></span></div>
                 </div>
                 <div class="skill-row" data-cat="robotics">
-                  <div class="skill-meta"><span>ROS 2 &amp; C++</span><span class="c-ice">HARDWARE</span></div>
-                  <div class="meter"><span style="width: 80%"></span></div>
+                  <div class="skill-meta"><span>ROS 1 &amp; ROS 2 | Linux | Qiskit</span><span class="c-ice">SYSTEMS</span></div>
+                  <div class="meter"><span style="width: 82%"></span></div>
                 </div>
-                <div class="skill-row" data-cat="tools">
-                  <div class="skill-meta"><span>FastAPI &amp; WebSockets</span><span class="c-ice">API</span></div>
-                  <div class="meter"><span style="width: 84%"></span></div>
-                </div>
-                <div class="skill-row" data-cat="cv tools">
-                  <div class="skill-meta"><span>Gemini Multimodal API</span><span class="c-ice">APPLIED AI</span></div>
-                  <div class="meter"><span style="width: 85%"></span></div>
+              </div>
+
+              <div class="lang-section">
+                <h4 class="c-ice">SPOKEN LANGUAGES</h4>
+                <div class="lang-grid">
+                  <div class="lang-chip"><strong>Turkish</strong><span>Native</span></div>
+                  <div class="lang-chip"><strong>English</strong><span>C1</span></div>
+                  <div class="lang-chip"><strong>German</strong><span>B2</span></div>
+                  <div class="lang-chip"><strong>Chinese</strong><span>Started learning (i wonder how far that will go)</span></div>
                 </div>
               </div>
             </div>
@@ -229,9 +243,28 @@
               <div class="profile-grid">
                 <div>
                   <h4 class="c-ice">EDUCATION</h4>
-                  <p>CS &amp; Engineering Student</p>
-                  <h4 class="c-ice" style="margin-top: 0.9rem;">INTERESTS</h4>
-                  <p>CS | Robotics | ML &amp; AI</p>
+                  <div class="edu-block">
+                    <div class="edu-title">B.Sc. Computer Science &amp; Engineering</div>
+                    <div class="edu-meta">Hacettepe University · Ankara, Türkiye · 09/2024 – Current</div>
+                    <p class="edu-desc">Computer science and engineering track with focus on machine learning.</p>
+                  </div>
+                  <div class="edu-block">
+                    <div class="edu-title">ERASMUS Exchange Year</div>
+                    <div class="edu-meta">Humboldt-Universität zu Berlin · Berlin, Germany · 10/2025 – 08/2026</div>
+                    <p class="edu-desc">Coursework: Machine Learning, Data Science (Python), Software Engineering, Algorithms &amp; Data Structures, Database Systems, Statistics, Discrete Math &amp; Linear Algebra, Project Management.</p>
+                  </div>
+
+                  <h4 class="c-ice" style="margin-top: 1rem;">COMMUNITIES &amp; TEAMS</h4>
+                  <div class="edu-block">
+                    <div class="edu-title">QHacettepe — R&amp;D Community Leader</div>
+                    <div class="edu-meta">Hacettepe University (QTurkey / QWorld)</div>
+                    <p class="edu-desc">Head of Research &amp; Development community for quantum technologies; leading project development, competitions, and team organization.</p>
+                  </div>
+                  <div class="edu-block">
+                    <div class="edu-title">Team Space Troopers — Mars Rover Software</div>
+                    <div class="edu-meta">European Rover Challenge · 11/2024 – Current</div>
+                    <p class="edu-desc">Software team contributor working on autonomous navigation, path planning, and marker detection.</p>
+                  </div>
                 </div>
                 <div>
                   <h4 class="c-ice">DIRECT LINKS</h4>
