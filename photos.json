@@ -1,3 +1,84 @@
 {
-  "photos": []
+  "photos": [
+    {
+      "src": "photos/egg004",
+      "caption": "The Egg Club #004, makers of Ankara, fun and productive event",
+      "date": "DEC 2026"
+    },
+    {
+      "src": "photos/aluc.jpeg",
+      "caption": "Snowy hike on Aluc/Ankara",
+      "date": "DEC 2026"
+    },
+    {
+      "src": "photos/hacettepe.jpeg",
+      "caption": "sunset on campus, Hacettepe",
+      "date": "DEC 2026"
+    },
+    {
+      "src": "photos/hike_soguksu.jpeg",
+      "caption": "Hiking in Soguksu National Park/Ankara,  photo by Ozan Dogus Alpsar",
+      "date": "NOV 2026"
+    },
+    {
+      "src": "photos/hiike_isik.jpeg",
+      "caption": "Hiking to Isik Mountain/Ankara, photo by Ozan Dogus Alpsar",
+      "date": "NOV 2026"
+    },
+    {
+      "src": "photos/hike_gerede.jpeg",
+      "caption": "Hiking in Gerede/Bolu, photo by Ozan Dogus Alpsar",
+      "date": "OCT 2026"
+    },
+    {
+      "src": "photos/sonnenfinsternis.jpeg",
+      "caption": "Solar eclipse",
+      "date": "AUG 2026"
+    },
+    {
+      "src": "photos/sonnenfinsternis_1.jpeg",
+      "caption": "Solar eclipse",
+      "date": "AUG 2026"
+    },
+    {
+      "src": "photos/berlin_0.jpeg",
+      "caption": "",
+      "date": "JULY 2026"
+    },
+    {
+      "src": "photos/bib.jpeg",
+      "caption": "finals, humboldt bib",
+      "date": "JULY 2026"
+    },
+    {
+      "src": "photos/bends.jpeg",
+      "caption": "i love radiohead ",
+      "date": "JUNE 2026"
+    },
+    {
+      "src": "photos/shoppingcart.jpeg",
+      "caption": "Nanu, Berlin",
+      "date": "JUNE 2026"
+    },
+    {
+      "src": "photos/origami.jpeg",
+      "caption": ":)))",
+      "date": "MAY 2026"
+    },
+    {
+      "src": "photos/budapest.jpeg",
+      "caption": "Budapest",
+      "date": "APRIL 2026"
+    },
+    {
+      "src": "photos/aura.jpeg",
+      "caption": "Northern Lights over Berlin",
+      "date": "JAN 2026"
+    },
+    {
+      "src": "photos/bliss.jpeg",
+      "caption": "Attented InstaDeep's workshop for foundational models for genomics, orginized by BLISS Berlin ",
+      "date": "DEC 2025"
+    }
+  ]
 }
