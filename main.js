@@ -215,7 +215,7 @@ function renderProjects() {
   }).join("");
 }
 
-fetch("projects.json?v=3", { cache: "no-store" })
+fetch(`projects.json?t=${Date.now()}`, { cache: "no-store" })
   .then((r) => r.json())
   .then((data) => {
     allProjects = data.projects || [];
@@ -286,9 +286,9 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
   });
 });
 
-// ---------- Personal Photo Gallery (photos.json + Live Local Preview) ----------
+// ---------- Personal Photo Gallery (photos.json) ----------
 const photosGrid = document.getElementById("photosGrid");
-const photoUpload = document.getElementById("photoUpload");
+const photoCount = document.getElementById("photoCount");
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lbImg");
 const lbCaption = document.getElementById("lbCaption");
@@ -297,6 +297,9 @@ const lbClose = document.getElementById("lbClose");
 let galleryPhotos = [];
 
 function renderPhotos() {
+  if (photoCount) {
+    photoCount.textContent = `${galleryPhotos.length} ${galleryPhotos.length === 1 ? "photo" : "photos"}`;
+  }
   if (!galleryPhotos.length) {
     photosGrid.innerHTML = `<p class="dim small">No photos uploaded yet.</p>`;
     return;
@@ -331,33 +334,15 @@ function renderPhotos() {
   });
 }
 
-fetch("photos.json?v=3", { cache: "no-store" })
+fetch(`photos.json?t=${Date.now()}`, { cache: "no-store" })
   .then((r) => r.json())
   .then((data) => {
     galleryPhotos = data.photos || [];
     renderPhotos();
   })
   .catch(() => {
-    photosGrid.innerHTML = `<p class="dim small">Could not load <code>photos.json</code>.</p>`;
+    photosGrid.innerHTML = `<p class="dim small">Could not load gallery.</p>`;
   });
-
-photoUpload.addEventListener("change", (e) => {
-  const files = [...(e.target.files || [])];
-  if (!files.length) return;
-  // Remove empty placeholder slots once user previews real photos
-  galleryPhotos = galleryPhotos.filter((p) => p.src);
-  files.forEach((file) => {
-    const url = URL.createObjectURL(file);
-    const cleanName = file.name.replace(/\.[^.]+$/, "");
-    galleryPhotos.unshift({
-      src: url,
-      caption: cleanName,
-      date: "LOCAL PREVIEW",
-    });
-  });
-  renderPhotos();
-  photoUpload.value = "";
-});
 
 lbClose.addEventListener("click", () => { lightbox.hidden = true; });
 lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.hidden = true; });
